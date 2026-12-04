@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — PitchWire</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <div class="logo">PitchWire</div>
+        <p class="tagline">Live soccer schedules, results and standings in one place.</p>
+      </div>
+
+      <!-- Flexbox arranges these links. script.js fills #auth-nav with either
+           Login / Sign Up or My Favorites / Stats / Welcome, name / Logout. -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/schedule.html">Schedule</a>
+        <span id="auth-nav" class="auth-nav"></span>
+        <button id="theme_toggler" class="theme-toggle" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </nav>
+    </div>
+  </header>
+    <div class="page-photo">
+    <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1800&q=85" alt="Soccer stadium and match day atmosphere" loading="lazy">
+    <div class="page-photo-overlay"><span>Welcome back to the match</span></div>
+    </div>
+
+
+  <main class="page-layout">
+    <article class="content narrow">
+      <h1>Log in</h1>
+      <div id="flash" class="flash" role="status" hidden></div>
+
+      <form action="/login" method="POST" class="form">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" size="20" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" size="50" required autocomplete="current-password">
+
+        <button type="submit" class="btn">Log in</button>
+      </form>
+      <p class="form-links"><a href="/signup.html">Need an account? Sign up here.</a></p>
+    </article>
+  </main>
+
+  <footer>
+    &copy; Fall 2026 Yash Saini. Built for Web Programming class.
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

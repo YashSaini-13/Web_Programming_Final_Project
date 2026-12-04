@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up — PitchWire</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <div class="logo">PitchWire</div>
+        <p class="tagline">Live soccer schedules, results and standings in one place.</p>
+      </div>
+
+      <!-- Flexbox arranges these links. script.js fills #auth-nav with either
+           Login / Sign Up or My Favorites / Stats / Welcome, name / Logout. -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/schedule.html">Schedule</a>
+        <span id="auth-nav" class="auth-nav"></span>
+        <button id="theme_toggler" class="theme-toggle" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </nav>
+    </div>
+  </header>
+    <div class="page-photo">
+    <img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1800&q=85" alt="Soccer stadium and match day atmosphere" loading="lazy">
+    <div class="page-photo-overlay"><span>Join the PitchWire community</span></div>
+    </div>
+
+
+  <main class="page-layout">
+    <article class="content narrow">
+      <h1>Create your account</h1>
+      <div id="flash" class="flash" role="status" hidden></div>
+
+      <form action="/signup" method="POST" class="form" id="signup-form">
+        <div class="form-row">
+          <div>
+            <label for="fname">First name</label>
+            <input type="text" name="fname" id="fname" size="40" maxlength="50" required autocomplete="given-name">
+          </div>
+          <div>
+            <label for="lname">Last name</label>
+            <input type="text" name="lname" id="lname" size="40" maxlength="50" required autocomplete="family-name">
+          </div>
+        </div>
+
+        <label for="userName">Username</label>
+        <input type="text" name="userName" id="userName" size="20" maxlength="20" required
+               pattern="[A-Za-z0-9_]{3,20}" autocomplete="username">
+        <p class="hint">3-20 characters: letters, numbers or underscores.</p>
+
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" size="40" maxlength="100" required autocomplete="email">
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" size="30" minlength="8" required autocomplete="new-password">
+        <p class="hint">At least 8 characters.</p>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" name="confirmPassword" id="confirmPassword" size="30" minlength="8" required autocomplete="new-password">
+
+        <button type="submit" class="btn">Create account</button>
+      </form>
+      <p class="form-links"><a href="/login.html">Already have an account? Log in here.</a></p>
+    </article>
+  </main>
+
+  <footer>
+    &copy; Fall 2026 Yash Saini. Built for Web Programming class.
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

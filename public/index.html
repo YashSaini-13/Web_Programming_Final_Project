@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — PitchWire</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <div class="logo">PitchWire</div>
+        <p class="tagline">Live soccer schedules, results and standings in one place.</p>
+      </div>
+
+      <!-- Flexbox arranges these links. script.js fills #auth-nav with either
+           Login / Sign Up or My Favorites / Stats / Welcome, name / Logout. -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/schedule.html">Schedule</a>
+        <span id="auth-nav" class="auth-nav"></span>
+        <button id="theme_toggler" class="theme-toggle" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </nav>
+    </div>
+  </header>
+    <div class="page-photo">
+    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=85" alt="Soccer stadium and match day atmosphere" loading="lazy">
+    <div class="page-photo-overlay"><span>The beautiful game, all in one place</span></div>
+    </div>
+
+
+  <main class="page-layout">
+    <article class="content hero">
+      <h1>Never miss kickoff again.</h1>
+      <p class="lead">
+        PitchWire keeps match schedules, results and your favorite teams and
+        players together, so you can see what is on and how your clubs are doing.
+      </p>
+      <div class="hero-buttons" id="hero-buttons">
+        <a class="btn" href="/schedule.html">See the schedule</a>
+      </div>
+
+      <h2>Next matches</h2>
+      <div id="upcoming"><p class="empty-state">Loading matches...</p></div>
+
+      <h2>Latest results</h2>
+      <div id="results"><p class="empty-state">Loading results...</p></div>
+      <p class="sample-note" id="data-note"></p>
+    </article>
+
+    <aside class="sidebar">
+      <h2>Follow your teams</h2>
+      <p>Create a free account to follow teams and players, add your own notes, and see their stats on one page.</p>
+      <div class="sidebar-box" id="sidebar-cta">
+        <h3>Get started</h3>
+        <p><a href="/signup.html" style="color: inherit">Sign up</a> or <a href="/login.html" style="color: inherit">log in</a>.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    &copy; Fall 2026 Yash Saini. Built for Web Programming class.
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/home.js"></script>
+</body>
+</html>

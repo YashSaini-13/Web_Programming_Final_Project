@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — PitchWire</title>
+  <!-- External stylesheet required for the CSS layout assignment -->
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <!-- Site header contains the logo, tagline, and navigation links. -->
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <div class="logo">PitchWire</div>
+        <p class="tagline">Live soccer schedules, results and standings in one place.</p>
+      </div>
+
+      <!-- Flexbox is used in styles.css to arrange these navigation links. Currently these links point to nowhere. -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="schedule.html">Schedule</a>
+
+        <!-- script.js fills this in with Login / Sign Up, or My Favorites / Stats /
+             Welcome, name / Logout, depending on whether someone is logged in. -->
+        <span id="auth-nav" class="auth-nav"></span>
+
+        <!-- Added theme toggle button for dark mode where script.js finds it by its id 
+         (theme_toggler) and switches the page between the light and dark themes. -->
+        <button id="theme_toggler" class="theme-toggle" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </nav>
+    </div>
+  </header>
+    <div class="page-photo">
+    <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1800&q=85" alt="Soccer stadium and match day atmosphere" loading="lazy">
+    <div class="page-photo-overlay"><span>Built for fans who live for match day</span></div>
+    </div>
+
+
+  <!-- Main content is placed inside the page layout container. -->
+  <main class="page-layout" id="about">
+    <article class="content">
+      <h1>About PitchWire</h1>
+
+      <p class="lead">
+        PitchWire is a site built for one purpose: keeping up with soccer
+        shouldn't mean checking five different apps just to find out when
+        your team plays next.
+      </p>
+
+      <p>
+        I got the idea for PitchWire because I was tired of the scramble every weekend,
+        one app for scores, another for transfer news, a third tab open just
+        to check kickoff times across time zones. Soccer is a global sport
+        with matches happening at all hours across dozens of leagues, and I
+        wanted a single place where I could see the schedule, results and
+        league information I actually cared about, without digging through
+        leagues I don't follow.
+      </p>
+
+      <p>
+        What really pushed me to start building was missing a match I'd been
+        looking forward to all week, simply because the kickoff time got moved
+        and I found out an hour too late. That kind of thing happens constantly
+        when your information is scattered. PitchWire brings schedules, results,
+        league tables and player profiles together so that never happens again and it's grown
+        from a personal fix into something I hope other fans find just as
+        useful.
+      </p>
+
+      <section class="card">
+        <h2>Why I keep building it</h2>
+        <p>
+          I've realized how many fans
+          run into the same problem where there are too many sources, not enough clarity.
+          Every feature I plan now starts from the same question: does this
+          help someone catch kickoff on time and understand what's actually
+          happening in the sport, without wading through clutter to get there?
+        </p>
+      </section>
+
+      <h2>What's on PitchWire</h2>
+      <p>
+        Right now, PitchWire covers match schedules and results across the
+        Premier League, La Liga, MLS and international teams. Create a free
+        account to follow your favorite teams and players, keep your own notes
+        on them, and see their stats in one place.
+      </p>
+      <!-- Currently these socials point to my personal profiles -->
+      <h2>Contact Me</h2>
+      <ul class="social-links">
+        <li><a href="https://instagram.com/yashsaini1304" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/in/yash-saini-81900a345/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:yashsaini1304@yahoo.com">Email</a></li>
+      </ul>
+    </article>
+
+    <!-- Sidebar gives the page a second layout area for supporting content. -->
+    <aside class="sidebar">
+      <h2>PitchWire</h2>
+      <p>Soccer schedules, results, standings and player profiles in one place.</p>
+    <!-- Adding latest news to siderbar box for presentation. -->    
+      <div class="sidebar-box">
+        <h3>Live soccer data</h3>
+        <p>API Ninjas powers fixtures, results, league tables, club information and player squad profiles for supported competitions.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    &copy; Fall 2026 Yash Saini. Built for Web Programming class.
+  </footer>
+
+  <!-- The script is loaded last so the button and body already exist when it runs. -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule — PitchWire</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <div class="logo">PitchWire</div>
+        <p class="tagline">Live soccer schedules, results and standings in one place.</p>
+      </div>
+
+      <!-- Flexbox arranges these links. script.js fills #auth-nav with either
+           Login / Sign Up or My Favorites / Stats / Welcome, name / Logout. -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/schedule.html">Schedule</a>
+        <span id="auth-nav" class="auth-nav"></span>
+        <button id="theme_toggler" class="theme-toggle" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </nav>
+    </div>
+  </header>
+    <div class="page-photo">
+    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1800&q=85" alt="Soccer stadium and match day atmosphere" loading="lazy">
+    <div class="page-photo-overlay"><span>Every fixture. Every result. One place.</span></div>
+    </div>
+
+
+  <main class="page-layout">
+    <article class="content">
+      <h1>Match schedule</h1>
+      <p>Kickoff times are shown in your local time.</p>
+
+      <div class="filters">
+        <div>
+          <label for="league">League</label>
+          <select id="league"><option value="all">All leagues</option></select>
+        </div>
+        <div>
+          <label for="when">Show</label>
+          <select id="when">
+            <option value="upcoming">Upcoming matches</option>
+            <option value="results">Results</option>
+            <option value="all">All matches</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="match-list" aria-live="polite"><p class="empty-state">Loading matches...</p></div>
+      <p class="sample-note" id="data-note"></p>
+    </article>
+  </main>
+
+  <footer>
+    &copy; Fall 2026 Yash Saini. Built for Web Programming class.
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/schedule.js"></script>
+</body>
+</html>

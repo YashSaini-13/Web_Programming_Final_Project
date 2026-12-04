@@ -1,0 +1,684 @@
+/*
+  PitchWire — CSS Essential Training Assignment
+  Layout technique: Flexbox
+  The comments below explain the main CSS choices made for the assignment.
+*/
+
+/*
+  THEME VARIABLES (CSS custom properties):
+  Every color used on the site is stored in a variable here, so a theme is
+  just a different set of values for the same names.
+  :root holds the default (light) theme.
+*/
+:root {
+  --page-bg: #f4f6f8;        /* page background behind everything */
+  --text-color: #222;        /* normal body text */
+  --content-bg: white;       /* main article background */
+  --card-bg: #f8f9fa;        /* highlighted card background */
+  --header-bg: #14213d;      /* header and footer background */
+  --header-text: white;      /* text on the header and footer */
+  --sidebar-bg: #14213d;     /* sidebar background */
+  --sidebar-text: white;     /* text inside the sidebar */
+  --sidebar-border: rgba(255, 255, 255, 0.3); /* border of the sidebar news box */
+  --button-bg: #14213d;      /* social link buttons */
+  --button-text: white;
+  --accent: #fca311;         /* orange accent: hover, active link, card edge */
+  --accent-text: #14213d;    /* text placed on top of the accent color */
+  --border: #d9dee4;         /* table and input borders */
+  --input-bg: white;         /* form field background */
+  --muted: #5b6672;          /* secondary text */
+  --danger: #b3261e;         /* delete buttons and error messages */
+  --success: #1e7a3c;        /* success messages */
+}
+
+/*
+  DARK THEME:
+  When the body has the "dark_mode" class (added by script.js), these values
+  replace the light ones above. Because the whole stylesheet reads colors
+  through var(), nothing else needs to change.
+*/
+.dark_mode {
+  --page-bg: #0d1117;
+  --text-color: #e6e8eb;
+  --content-bg: #1b2230;
+  --card-bg: #263044;
+  --header-bg: #0a0f1c;
+  --header-text: #f0f0f0;
+  --sidebar-bg: #121a2c;
+  --sidebar-text: #f0f0f0;
+  --sidebar-border: rgba(255, 255, 255, 0.2);
+  --button-bg: #2c3a57;
+  --button-text: #f0f0f0;
+  --border: #36425a;
+  --input-bg: #121a2c;
+  --muted: #a3acba;
+  --danger: #ff8a80;
+  --success: #6fd58f;
+}
+
+/* Box sizing makes padding and borders part of an element's declared size. */
+* {
+  box-sizing: border-box;
+}
+
+/* Basic page styles and a readable default font. */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background: var(--page-bg);
+  /* Smooth fade between themes when the button is clicked. */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Header provides a full-width area for the logo and navigation. */
+.site-header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 20px 6%;
+}
+
+/*
+  FLEXBOX LAYOUT:
+  display: flex places the branding and navigation in the same row.
+  justify-content separates them across the available horizontal space.
+  align-items vertically centers the two areas.
+*/
+.header-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Logo and tagline styles. */
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/*
+  Navigation also uses Flexbox.
+  gap creates consistent space between each navigation link.
+*/
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  color: var(--header-text);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+/* Pseudo-class adds a visual response when the user hovers over a link. */
+.site-nav a:hover,
+.site-nav a.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Theme toggle button: styled to match the nav links, with an accent outline. */
+.theme-toggle {
+  font: inherit;
+  cursor: pointer;
+  color: var(--header-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 7px 14px;
+  margin-left: 8px;
+}
+
+.theme-toggle:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/*
+  MAIN PAGE LAYOUT:
+  Flexbox creates two columns:
+  - the larger content area
+  - the smaller sidebar
+*/
+.page-layout {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+/* flex: 1 allows the main article to take the remaining available space. */
+.content {
+  flex: 1;
+  min-width: 0;
+  background: var(--content-bg);
+  padding: 35px;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+/* The sidebar keeps supporting information separate from the main content. */
+.sidebar {
+  flex: 0 0 280px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 25px;
+  border-radius: 10px;
+}
+
+/* The highlighted card demonstrates spacing, borders, and background styling. */
+.card {
+  margin: 30px 0;
+  padding: 22px;
+  border-left: 5px solid var(--accent);
+  background: var(--card-bg);
+}
+
+/* Typography and spacing for headings. */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 2.4rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+/* Social links are another small Flexbox layout. */
+.social-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.social-links a:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.sidebar-box {
+  margin-top: 25px;
+  padding: 15px;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 8px;
+}
+
+/* Footer spans the bottom of the page. */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+
+/*
+  RESPONSIVE LAYOUT:
+  On smaller screens, the two-column Flexbox layout becomes one column.
+  This follows the course's responsive-layout concepts.
+*/
+@media (max-width: 750px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .content {
+    width: 100%;
+  }
+}
+
+/*
+  ---------------------------------------------------------------------------
+  Added for the full PitchWire site (accounts, schedule, favorites, stats)
+  ---------------------------------------------------------------------------
+*/
+
+/* Navigation: the login/logout area is filled in by script.js. */
+.auth-nav {
+  display: contents; /* its children become items of the .site-nav flex row */
+}
+
+.welcome {
+  padding: 8px 10px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.form-links a,
+.empty-state a,
+.flash a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* A narrower column for the login and signup forms. */
+.content.narrow {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Messages shown after logging in, signing up, saving, errors, etc. */
+.flash {
+  padding: 12px 16px;
+  margin: 0 0 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  background: var(--card-bg);
+}
+
+.flash.error {
+  border-left-color: var(--danger);
+  color: var(--danger);
+}
+
+.flash.success {
+  border-left-color: var(--success);
+  color: var(--success);
+}
+
+.flash[hidden] {
+  display: none;
+}
+
+/* Forms */
+.form label {
+  display: block;
+  margin: 16px 0 4px;
+  font-weight: bold;
+}
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"],
+.form select,
+.inline-edit input,
+.inline-edit select,
+.filters select {
+  width: 100%;
+  padding: 9px 10px;
+  font: inherit;
+  color: var(--text-color);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.form .hint {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.form-row > div {
+  flex: 1 1 200px;
+}
+
+.form-links {
+  margin-top: 18px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font: inherit;
+  cursor: pointer;
+  padding: 9px 18px;
+  margin-top: 20px;
+  color: var(--button-text);
+  background: var(--button-bg);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-small {
+  margin-top: 0;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--text-color);
+  border-color: var(--border);
+}
+
+/* Schedule filters */
+.filters {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.filters label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+/* Match list */
+.match-day {
+  margin: 28px 0 8px;
+  font-size: 1.1rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+}
+
+.match {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.match-time {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.match-teams {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.match-teams .home {
+  text-align: right;
+}
+
+.match-teams .score {
+  text-align: center;
+  font-weight: bold;
+  background: var(--card-bg);
+  border-radius: 6px;
+  padding: 2px 0;
+}
+
+.badge {
+  font-size: 0.8rem;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.empty-state {
+  padding: 22px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+/* Tables (favorites + stats) */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 28px;
+}
+
+table.data th,
+table.data td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+table.data th {
+  background: var(--card-bg);
+  white-space: nowrap;
+}
+
+table.data td.num,
+table.data th.num {
+  text-align: right;
+}
+
+table.data .actions {
+  white-space: nowrap;
+}
+
+.priority-1 { font-weight: bold; color: var(--accent); }
+.priority-3 { color: var(--muted); }
+
+.sub {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.note-text {
+  max-width: 280px;
+  overflow-wrap: anywhere;
+}
+
+.sample-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Home page */
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 8px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 750px) {
+  .match {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .content {
+    transition: none;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   PitchWire visual refresh: match-day imagery, richer cards and tables
+   ------------------------------------------------------------------ */
+:root {
+  --page-bg: #eef3f0;
+  --text-color: #17231f;
+  --content-bg: #ffffff;
+  --card-bg: #f3f7f4;
+  --header-bg: #071d18;
+  --header-text: #f7fbf8;
+  --sidebar-bg: #0d3328;
+  --sidebar-text: #f7fbf8;
+  --button-bg: #0e4736;
+  --button-text: #ffffff;
+  --accent: #c5f36b;
+  --accent-text: #10271e;
+  --border: #dce6df;
+  --muted: #66766e;
+}
+.dark_mode {
+  --page-bg: #08130f;
+  --text-color: #e8f0eb;
+  --content-bg: #13221b;
+  --card-bg: #1c3026;
+  --header-bg: #050e0b;
+  --header-text: #f2f7f3;
+  --sidebar-bg: #10291f;
+  --sidebar-text: #f2f7f3;
+  --button-bg: #244d3a;
+  --button-text: #f7fbf8;
+  --border: #2a4034;
+  --input-bg: #0e1c15;
+  --muted: #a3b5a9;
+  --accent: #c5f36b;
+  --accent-text: #10271e;
+}
+.site-header {
+  padding: 17px 5%;
+  background: linear-gradient(110deg, #061a15, #103c2d 72%, #174b36);
+  box-shadow: 0 8px 24px rgba(3, 20, 13, .16);
+}
+.logo { letter-spacing: -1.5px; font-size: 2.15rem; }
+.logo::after { content: "."; color: var(--accent); }
+.tagline { color: #d3e4d9; }
+.site-nav a, .theme-toggle { border-radius: 999px; }
+.site-nav a { font-weight: 600; font-size: .94rem; }
+.page-photo {
+  max-width: 1240px;
+  height: 205px;
+  margin: 26px auto 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #10271e;
+  box-shadow: 0 14px 34px rgba(9, 30, 20, .14);
+}
+.page-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(.9);
+}
+.page-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(3, 20, 14, .78), rgba(3, 20, 14, .08));
+}
+.page-photo-overlay {
+  position: absolute; z-index: 1; inset: 0; display: flex;
+  align-items: center; padding: 32px 5%;
+  color: white; font-size: clamp(1.4rem, 3.5vw, 2.55rem);
+  line-height: 1.12; font-weight: 800; letter-spacing: -.8px;
+  max-width: 760px; text-shadow: 0 2px 16px rgba(0,0,0,.35);
+}
+.page-layout { margin-top: 28px; gap: 24px; }
+.content {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(22px, 3.2vw, 38px);
+  box-shadow: 0 12px 32px rgba(10, 35, 22, .045);
+}
+.sidebar { border-radius: 16px; box-shadow: 0 12px 32px rgba(10, 35, 22, .10); }
+.sidebar-box, .card { border-radius: 12px; }
+.card { border-left: 4px solid var(--accent); }
+h1, h2, h3 { letter-spacing: -.45px; }
+h1 { font-size: clamp(2rem, 4vw, 2.7rem); }
+.hero h1 { max-width: 760px; font-size: clamp(2.5rem, 5vw, 3.6rem); }
+.lead { color: var(--muted); max-width: 780px; }
+.btn { border-radius: 999px; padding: 10px 20px; font-weight: 700; transition: transform .18s ease, background .18s ease; }
+.btn:hover { transform: translateY(-1px); }
+table.data { border-collapse: separate; border-spacing: 0; }
+table.data th { color: var(--text-color); background: var(--card-bg); }
+table.data th:first-child { border-radius: 8px 0 0 0; }
+table.data th:last-child { border-radius: 0 8px 0 0; }
+table.data td, table.data th { padding: 12px 13px; }
+table.data tbody tr:hover { background: var(--card-bg); }
+.match { padding: 14px 10px; }
+.match-teams .score { color: var(--text-color); border: 1px solid var(--border); }
+.badge { background: var(--card-bg); font-weight: 700; }
+.empty-state { background: var(--card-bg); }
+.form input, .form select { border-radius: 9px; }
+.form input:focus, .form select:focus, .filters select:focus { border-color: var(--accent); }
+.standings-section { margin: 22px 0 30px; }
+.standings-section h3 { text-transform: capitalize; }
+footer { margin-top: 48px; background: #061a15; color: #d3e4d9; }
+@media (max-width: 1300px) {
+  .page-photo { margin-left: 20px; margin-right: 20px; }
+}
+@media (max-width: 750px) {
+  .page-photo { height: 150px; margin: 16px 14px 0; border-radius: 12px; }
+  .page-layout { margin-top: 18px; padding: 0 14px; }
+  .content { padding: 22px 18px; }
+  .site-nav { gap: 4px; }
+  .site-nav a { padding: 7px 10px; }
+}

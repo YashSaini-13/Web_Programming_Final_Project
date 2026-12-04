@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favorites — PitchWire</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <div class="logo">PitchWire</div>
+        <p class="tagline">Live soccer schedules, results and standings in one place.</p>
+      </div>
+
+      <!-- Flexbox arranges these links. script.js fills #auth-nav with either
+           Login / Sign Up or My Favorites / Stats / Welcome, name / Logout. -->
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/schedule.html">Schedule</a>
+        <span id="auth-nav" class="auth-nav"></span>
+        <button id="theme_toggler" class="theme-toggle" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </nav>
+    </div>
+  </header>
+    <div class="page-photo">
+    <img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1800&q=85" alt="Soccer stadium and match day atmosphere" loading="lazy">
+    <div class="page-photo-overlay"><span>Keep your teams close</span></div>
+    </div>
+
+
+  <main class="page-layout">
+    <article class="content">
+      <h1>My Favorites</h1>
+      <p>Follow teams and players, add a note about why, and set how much you care. Their stats show up on the <a href="/stats">Stats</a> page.</p>
+      <div id="flash" class="flash" role="status" hidden></div>
+
+      <section class="card">
+        <h2>Add a favorite</h2>
+        <form id="add-form" class="form">
+          <div class="form-row">
+            <div>
+              <label for="type">I want to follow a</label>
+              <select id="type" name="type">
+                <option value="team">Team</option>
+                <option value="player">Player</option>
+              </select>
+            </div>
+            <div>
+              <label for="item">Choose</label>
+              <select id="item" name="item" required></select>
+            </div>
+            <div>
+              <label for="priority">Priority</label>
+              <select id="priority" name="priority">
+                <option value="1">High</option>
+                <option value="2" selected>Medium</option>
+                <option value="3">Low</option>
+              </select>
+            </div>
+          </div>
+          <div id="player-team-wrap" hidden>
+            <label for="player-team">Select a team to load its live squad</label>
+            <select id="player-team"><option value="">Choose a team</option></select>
+            <p class="hint">Player rosters are loaded from API Ninjas when you select a team.</p>
+          </div>
+          <div id="player-team-wrap" hidden>
+            <label for="player-team">Select a team to load its live squad</label>
+            <select id="player-team"><option value="">Choose a team</option></select>
+            <p class="hint">Player rosters are loaded from API Ninjas when you select a team.</p>
+          </div>
+          <label for="note">Note (optional)</label>
+          <input type="text" id="note" name="note" maxlength="255" placeholder="Why do you follow them?">
+          <button type="submit" class="btn">Add to favorites</button>
+        </form>
+      </section>
+
+      <h2>Your list</h2>
+      <div class="table-wrap" id="favorites-list" aria-live="polite">
+        <p class="empty-state">Loading your favorites...</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    &copy; Fall 2026 Yash Saini. Built for Web Programming class.
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/favorites.js"></script>
+</body>
+</html>

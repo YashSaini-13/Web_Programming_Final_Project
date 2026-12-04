@@ -1,0 +1,21 @@
+{
+  "name": "pitchwire",
+  "version": "1.0.0",
+  "description": "PitchWire - soccer schedules, standings and favorites using API Ninjas",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "setup": "node db/setup.js",
+    "sync": "node db/sync-ninjas.js"
+  },
+  "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.26.0"
+  }
+}
